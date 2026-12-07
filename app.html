@@ -1,0 +1,14 @@
+<h1>Muro del grupo</h1>
+<p>Recados de la clase</p>
+
+<ul id="lista">
+  @for (r of recados(); track $index) {
+    <li><b>{{ r.nombre }}:</b> {{ r.mensaje }}</li>
+  }
+</ul>
+
+<input #nombre placeholder="Tu nombre">
+<input #mensaje placeholder="Escribe tu recado">
+<button (click)="publicar(nombre.value, mensaje.value); nombre.value = ''; mensaje.value = ''">
+  Publicar recado
+</button>
